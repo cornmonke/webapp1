@@ -1,4 +1,76 @@
 <!DOCTYPE html>
+
 <html>
 
-<p1>Admin Panel </p1>
+<head>
+<link rel="stylesheet" href="static/style.css">
+</head>
+
+<title>Admin Panel</title>
+<div class="topnav">
+<h1>Admin Panel</h1>
+  <div class="back">
+    <a href="/">
+      <img src="static/back.png" style="width:85%;height:auto;">
+    </a>
+  </div>
+</div>
+
+<body>
+
+<style>
+.reviewbox {
+  background-color: #f2f2f2;
+  border: rgb(0, 0, 0) 4px;
+  border-style: groove ridge ridge groove;
+  border-radius: 4px;
+  margin: 10px auto;
+  padding: 8px 12px;
+  width: 80%;
+}
+
+.delform {
+  float: right;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.del {
+  background-color: rgb(180, 40, 40);
+  color: white;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 55%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.del:hover {
+  opacity: 0.5;
+}
+</style>
+
+<p2><a href="/logout">Log out</a></p2>
+<br>
+
+{% if reviews %}
+  {% for r in reviews %}
+  <div class="reviewbox">
+    <form class="delform" method="POST" action="/admin/delete/{{r.id}}">
+      <button type="submit" class="del" onclick="return confirm('Delete this review?');">Delete</button>
+    </form>
+    <p1>{{r.name}} &mdash; {{r.rating}}/5 &mdash; {{r.created.strftime('%Y-%m-%d')}}</p1>
+    {% if r.comment %}
+    <br><br><p1>{{r.comment}}</p1>
+    {% endif %}
+  </div>
+  {% endfor %}
+{% else %}
+  <h2>No reviews yet.</h2>
+{% endif %}
+
+</body>
+</html>

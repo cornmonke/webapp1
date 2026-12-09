@@ -38,9 +38,13 @@ style="width:100%;text-align:center;">
 <label for="comments">
 Comments:
 </label>
-<input type="text" class="input" name="comments" maxlength="10"
+<input type="text" class="input" name="comments" maxlength="200"
 style="width:100%;text-align:left;">
 <br>
+
+{%if fail%}
+<p1 style="color:red;">Please choose a rating from 1 to 5.</p1>
+{%endif%}
 
 <input type="submit" class="submit" value="Submit">
 </form>

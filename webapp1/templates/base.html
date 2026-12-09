@@ -18,12 +18,22 @@ body{
   position: relative;
   max-height:950px;
   margin:auto;
+  overflow:hidden;
 
   background-image: url("static/room.png");
   background-repeat: no-repeat;
-  background-position:bottom, right;
+  background-position: bottom center;
   background-size: cover;
   border: black solid 5px;
+}
+
+/* matches the rendered image rect: full width, true image ratio, bottom-aligned */
+.hotspots {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  aspect-ratio: 2286/1520;
 }
 
 .about {
