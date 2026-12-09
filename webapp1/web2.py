@@ -1,24 +1,18 @@
 from flask import Flask, render_template, redirect, session, url_for, request
 from datetime import timedelta
-
-
 app = Flask(__name__)
 app.secret_key="y4resdckuyorutycghnblj5"
 app.permanent_session_lifetime = timedelta(days=1)
-pagenum=1
-rating=None
-login=False
-
 
 @app.route('/')
 def index():
-    global pagenum
-    pagenum=1
+    session["pagenum"]=1
+    session["login"]=False
     return redirect(url_for('home'))
 
 @app.route('/home')
 def home():
-    global pagenum
+    pagenum=session.get("pagenum",1)
     match pagenum:
         case 1:
             return render_template('home/home.html')
@@ -47,61 +41,52 @@ def about():
 
 @app.route('/monkey')
 def monkey():
-    global pagenum
-    pagenum=2
+    session["pagenum"]=2
     return redirect(url_for('home'))
 
 @app.route('/laptop')
 def laptop():
-    global pagenum
-    pagenum=3
+    session["pagenum"]=3
     return redirect(url_for('home'))
 
 @app.route('/desktop')
 def desktop():
-    global pagenum
-    pagenum=4
+    session["pagenum"]=4
     return redirect(url_for('home'))
 
 @app.route('/photos')
 def photos():
-    global pagenum
-    pagenum=5
+    session["pagenum"]=5
     return redirect(url_for('home'))
 
 @app.route('/earbuds')
 def earbuds():
-    global pagenum
-    pagenum=6
+    session["pagenum"]=6
     return redirect(url_for('home'))
 
 @app.route('/planner')
 def planner():
-    global pagenum
-    pagenum=7
+    session["pagenum"]=7
     return redirect(url_for('home'))
 
 @app.route('/watch')
 def watch():
-    global pagenum
-    pagenum=8
+    session["pagenum"]=8
     return redirect(url_for('home'))
 
 @app.route('/lego')
 def lego():
-    global pagenum
-    pagenum=9
+    session["pagenum"]=9
     return redirect(url_for('home'))
 
 @app.route('/ball')
 def ball():
-    global pagenum
-    pagenum=10
+    session["pagenum"]=10
     return redirect(url_for('home'))
 
 @app.route('/review', methods=['POST','GET'])
 def review():
-    global rating
+    rating=session.get("rating")
     if rating != None:
         return render_template('submitted.html', name=session["name"])
     if request.method =="POST":
@@ -118,7 +103,7 @@ def review():
 @app.route('/admin', methods=['POST','GET'])
 def admin():
     attempts = session.get("attempts", 3)
-    global login
+    login=session.get("login",0)
     if attempts<=0:
         return render_template('login.html', fail=True, attempts=attempts)
     if request.method =="POST":
