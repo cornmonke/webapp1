@@ -3,15 +3,16 @@
 <html>
 
 <head>
-<link rel="stylesheet" href="static/style.css">
+<title>Admin Panel</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
-<title>Admin Panel</title>
 <div class="topnav">
 <h1>Admin Panel</h1>
   <div class="back">
-    <a href="/">
-      <img src="static/back.png" style="width:85%;height:auto;">
+    <a href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='back.png') }}" style="width:85%;height:auto;">
     </a>
   </div>
 </div>
@@ -53,13 +54,13 @@
 }
 </style>
 
-<p2><a href="/logout">Log out</a></p2>
+<p2><a href="{{ url_for('logout') }}">Log out</a></p2>
 <br>
 
 {% if reviews %}
   {% for r in reviews %}
   <div class="reviewbox">
-    <form class="delform" method="POST" action="/admin/delete/{{r.id}}">
+    <form class="delform" method="POST" action="{{ url_for('delete_review', review_id=r.id) }}">
       <button type="submit" class="del" onclick="return confirm('Delete this review?');">Delete</button>
     </form>
     <p1>{{r.name}} &mdash; {{r.rating}}/5 &mdash; {{r.created.strftime('%Y-%m-%d')}}</p1>

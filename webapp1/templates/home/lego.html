@@ -2,25 +2,24 @@
 
 {%extends "base2.html"%}
 
+{%block title%}Lego — my room{%endblock%}
+
 {%block head%}
 Lego Degobah set
 {%endblock%}
 
 {%block body%}
 <style>
+/* in normal flow below the text so the set can never cover it */
 .lego {
-  position:absolute;
-  width:50%;
-  height:auto;
-  left :25%;
-  bottom : 5%;
-  opacity:5;
+  width:45%;
+  margin: 1em auto 0;
 }
 </style>
 
 <p1>Use the force, you must...</p1></br>
 <p1>Do, Or do not. There is no try</p1>
 <div class="lego">
-<img src="static/lego.png" style="width:100%;height:auto;">
+<img src="{{ url_for('static', filename='lego.webp') }}" style="width:100%;height:auto;">
 </div>
 {%endblock%}

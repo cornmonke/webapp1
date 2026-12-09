@@ -3,22 +3,23 @@
 <html>
 
 <head>
-  <link rel="stylesheet" href="static/style.css">
+  <title>About</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
-<title>About</title>
 <div class="topnav">
 <h1>About this site</h1>
 
   <div class="back">
-    <a href="/home">
-      <img src="static/back.png" style="width:85%;height:auto;margin-top:-0.5%;">
+    <a href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='back.png') }}" style="width:85%;height:auto;margin-top:-0.5%;">
     </a>
   </div>
 
     <div class="admin">
-    <a href="/admin">
-      <img src="static/admin.png" style="width:85%;height:auto;">
+    <a href="{{ url_for('admin') }}">
+      <img src="{{ url_for('static', filename='admin.webp') }}" style="width:85%;height:auto;">
     </a>
   </div>
 

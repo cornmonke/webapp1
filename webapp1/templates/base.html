@@ -3,7 +3,9 @@
 <html>
 
 <head>
-  <link rel="stylesheet" href="static/style.css">
+  <title>{% block title %}Welcome to my room!{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <style>
@@ -11,6 +13,7 @@ body{
   background-color:rgb(219, 168, 27)
 }
 
+/* fluid base font: every %-sized text inside the room scales with the viewport */
 .room {
   display: flex;
   width:min(90%,1689px);
@@ -19,8 +22,9 @@ body{
   max-height:950px;
   margin:auto;
   overflow:hidden;
+  font-size: clamp(10px, 1.05vw, 16px);
 
-  background-image: url("static/room.png");
+  background-image: url("{{ url_for('static', filename='room.webp') }}");
   background-repeat: no-repeat;
   background-position: bottom center;
   background-size: cover;
@@ -48,14 +52,25 @@ body{
   opacity:0.5
 }
 
+.about img {
+  width: clamp(56px, 12vw, 102px);
+  height:auto;
+}
+
+/* keep the centered heading clear of the absolutely-positioned About button */
+.topnav h1 {
+  padding-right: clamp(72px, 14vw, 130px);
+  box-sizing: border-box;
+}
+
 </style>
 
 <body>
 <div class="topnav">
 <h1>Welcome to my room!</h1>
   <div class="about">
-    <a href="/about">
-      <img src="static/about.png" style="width:102px;height:auto;">
+    <a href="{{ url_for('about') }}">
+      <img src="{{ url_for('static', filename='about.webp') }}">
     </a>
   </div>
 </div>

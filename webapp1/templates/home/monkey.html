@@ -2,10 +2,23 @@
 
 {%extends "base2.html"%}
 
+{%block title%}Monkey — my room{%endblock%}
+
 {%block head%}
 Digits the monkey plush
 {%endblock%}
 
 {%block body%}
+<style>
+/* in normal flow below the text so the plush can never cover it */
+.monkey {
+  width:42%;
+  margin: 0.5em auto 0;
+}
+</style>
+
 <p1> My childhood best friend, a 2000s beanie baby collectable and my favourite fuzzy ape. </p1>
+<div class="monkey">
+<img src="{{ url_for('static', filename='monkey.webp') }}" style="width:100%;height:auto;">
+</div>
 {%endblock%}

@@ -2,6 +2,8 @@
 
 {%extends "base2.html"%}
 
+{%block title%}Earbuds — my room{%endblock%}
+
 {%block head%}
 Bluetooth Earbuds
 {%endblock%}
@@ -27,9 +29,8 @@ Bluetooth Earbuds
 <p1>Click below to let me 'hear' your review of my website</p1>
 <br>
 <div class="review">
-<a href="/review">
-  <img src="static/review.png" style="width:100%;height:auto;">
+<a href="{{ url_for('review') }}">
+  <img src="{{ url_for('static', filename='review.webp') }}" style="width:100%;height:auto;">
 </a>
 </div>
 {%endblock%}
- 

@@ -2,15 +2,16 @@
 <html>
 
 <head>
-<link rel="stylesheet" href="static/style.css">
+<title>Review</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
-<title>Review</title>
 <div class="topnav">
 <h1>Leave a review !</h1>
   <div class="back">
-    <a href="/">
-      <img src="static/back.png" style="width:85%;height:auto;">
+    <a href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='back.png') }}" style="width:85%;height:auto;">
     </a>
   </div>
 </div>
@@ -19,6 +20,7 @@
 <br>
 <h3>Review submitted under name, {{name}}.</h3>
 <br>
-<a href=/home>
+<a href="{{ url_for('home') }}">
 <h3>back</h3></a>
+</body>
 </html>

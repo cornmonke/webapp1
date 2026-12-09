@@ -2,6 +2,7 @@
 {%extends "base.html"%}
 
 {%block content%}
+{% set grey = url_for('static', filename='grey.png') %}
 <style>
 
 .hotspots > div a {
@@ -13,6 +14,11 @@
 .hotspots > div p2 {
   position: absolute;
   z-index: 1;
+  max-width: 100%;
+  font-size: clamp(5px, 60%, 10px);
+  line-height: 1;
+  pointer-events: none;
+  word-break: break-all;
 }
 
 .monkey {
@@ -106,64 +112,64 @@
 
 <div class="monkey">
 <p2>monkey</p2>
-<a href="/monkey">
-  <img src="static/grey.png" style="width:100%;height:90%;opacity:0.5;">
+<a href="{{ url_for('item', name='monkey') }}">
+  <img src="{{ grey }}" style="width:100%;height:90%;opacity:0.5;">
 </a>
 </div>
 
 <div class="laptop">
 <p2>laptop</p2>
-<a href="/laptop">
-  <img src="static/grey.png" style="width:100%;height:100%;opacity:0.5;">
+<a href="{{ url_for('item', name='laptop') }}">
+  <img src="{{ grey }}" style="width:100%;height:100%;opacity:0.5;">
 </a>
 </div>
 
 <div class="desktop">
 <p2>desktop</p2>
-<a href="/desktop">
-  <img src="static/grey.png" style="width:100%;height:100%;opacity:0.5;">
+<a href="{{ url_for('item', name='desktop') }}">
+  <img src="{{ grey }}" style="width:100%;height:100%;opacity:0.5;">
 </a>
 </div>
 
 <div class="photos">
 <p2>photos</p2>
-<a href="/photos">
-  <img src="static/grey.png" style="width:100%;height:100%;opacity:0.5;">
+<a href="{{ url_for('item', name='photos') }}">
+  <img src="{{ grey }}" style="width:100%;height:100%;opacity:0.5;">
 </a>
 </div>
 
 <div class="earphone">
 <p2>earbuds</p2>
-<a href="/earbuds">
-  <img src="static/grey.png" style="width:100%;height:100%;opacity:0.5;">
+<a href="{{ url_for('item', name='earbuds') }}">
+  <img src="{{ grey }}" style="width:100%;height:100%;opacity:0.5;">
 </a>
 </div>
 
 <div class="planner">
 <p2>school planner</p2>
-<a href="/planner">
-  <img src="static/grey.png" style="width:100%;height:100%;opacity:0.5;">
+<a href="{{ url_for('item', name='planner') }}">
+  <img src="{{ grey }}" style="width:100%;height:100%;opacity:0.5;">
 </a>
 </div>
 
 <div class="watch">
 <p2>watch</p2>
-<a href="/watch">
-  <img src="static/grey.png" style="width:100%;height:100%;opacity:0.5;">
+<a href="{{ url_for('item', name='watch') }}">
+  <img src="{{ grey }}" style="width:100%;height:100%;opacity:0.5;">
 </a>
 </div>
 
 <div class="lego">
 <p2>lego</p2>
-<a href="/lego">
-  <img src="static/grey.png" style="width:100%;height:100%;opacity:0.5;">
+<a href="{{ url_for('item', name='lego') }}">
+  <img src="{{ grey }}" style="width:100%;height:100%;opacity:0.5;">
 </a>
 </div>
 
 <div class="ball">
 <p2>ball</p2>
-<a href="/ball">
-  <img src="static/grey.png" style="width:100%;height:100%;opacity:0.5;">
+<a href="{{ url_for('item', name='ball') }}">
+  <img src="{{ grey }}" style="width:100%;height:100%;opacity:0.5;">
 </a>
 </div>
 

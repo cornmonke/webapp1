@@ -7,15 +7,18 @@
 .block {
   position: absolute;
   top:max(40px,7%);
+  bottom: 0;
   left: 3%;
-  height:93%;
   width:94%;
+  overflow-y: auto;
+  padding-right: 6px;
+  box-sizing: border-box;
 }
 
 .blockbackground{
   position: absolute;
-  background-color: grey;
-  opacity: 0.8;
+  /* translucent fill instead of element opacity so the text stays fully opaque/readable */
+  background-color: rgba(128, 128, 128, 0.8);
 
   top: 10%;
   left: 10%;
@@ -33,6 +36,7 @@
   position:absolute;
   text-align: center;
   border-bottom: rgb(43, 42, 42) solid 4px;
+  overflow: hidden;
   /*border-radius: 15px 15px 0px 0px;*/
 }
 
@@ -51,8 +55,8 @@
 <div class="blocknav">
 <h3>{%block head%}{%endblock%}</h3>
 <div class="x">
-  <a href="/">
-    <img src="static/x.png" style="width:100%;height:100%;">
+  <a href="{{ url_for('home') }}">
+    <img src="{{ url_for('static', filename='x.png') }}" style="width:100%;height:100%;">
   </a>
 </div>
 </div>
@@ -62,4 +66,3 @@
 </div>
 </div>
 {%endblock%}
-

@@ -3,15 +3,16 @@
 <html>
 
 <head>
-<link rel="stylesheet" href="static/style.css">
+<title>Review</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
-<title>Review</title>
 <div class="topnav">
 <h1>Leave a review !</h1>
   <div class="back">
-    <a href="/">
-      <img src="static/back.png" style="width:85%;height:auto;">
+    <a href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='back.png') }}" style="width:85%;height:auto;">
     </a>
   </div>
 </div>
@@ -19,12 +20,12 @@
 <body>
 <h2>
 
-<form action="#" method='POST'>
+<form action="{{ url_for('review') }}" method='POST'>
 
 <label for="name">
 Name:
 </label>
-<input type="text" class="input" name="name" maxlength="10"
+<input type="text" class="input" name="name" maxlength="50"
 style="width:100%;text-align:center;">
 <br>
 

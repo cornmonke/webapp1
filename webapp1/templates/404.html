@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>404 — Page not found</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<div class="topnav">
+<h1>404</h1>
+  <div class="back">
+    <a href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='back.png') }}" style="width:85%;height:auto;">
+    </a>
+  </div>
+</div>
+
+<body>
+<br>
+<h2>You have wandered off the map...</h2>
+<br>
+<a href="{{ url_for('home') }}">
+<h3>back to my room</h3></a>
+</body>
+</html>

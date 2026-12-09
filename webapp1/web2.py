@@ -1,4 +1,5 @@
-from flask import Flask, render_template, redirect, session, url_for, request
+import os
+from flask import Flask, render_template, redirect, session, url_for, request, abort
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime, timedelta, timezone
@@ -8,7 +9,7 @@ app.permanent_session_lifetime = timedelta(days=1)
 
 #qoder sql implementation
 # relative sqlite path resolves to webapp1/instance/reviews.db
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///reviews.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "sqlite:///reviews.db")
 db = SQLAlchemy(app)
 
 class User(db.Model):
@@ -35,85 +36,40 @@ def init_db_command():
     init_db()
     print("Database initialized; admin user ready.")
 
+ITEMS = {
+    'monkey': 'home/monkey.html',
+    'laptop': 'home/laptop.html',
+    'desktop': 'home/desktop.html',
+    'photos': 'home/photos.html',
+    'earbuds': 'home/earbuds.html',
+    'planner': 'home/planner.html',
+    'watch': 'home/watch.html',
+    'lego': 'home/lego.html',
+    'ball': 'home/ball.html',
+}
+
+@app.errorhandler(404)
+def not_found(e):
+    return render_template('404.html'), 404
+
 @app.route('/')
 def index():
-    session["pagenum"]=1
-    session["login"]=False
     return redirect(url_for('home'))
 
 @app.route('/home')
 def home():
-    pagenum=session.get("pagenum",1)
-    match pagenum:
-        case 1:
-            return render_template('home/home.html')
-        case 2:
-            return render_template('home/monkey.html')
-        case 3:
-            return render_template('home/laptop.html')
-        case 4:
-            return render_template('home/desktop.html')
-        case 5:
-            return render_template('home/photos.html')
-        case 6:
-            return render_template('home/earbuds.html')
-        case 7:
-            return render_template('home/planner.html')
-        case 8:
-            return render_template('home/watch.html')
-        case 9:
-            return render_template('home/lego.html')
-        case 10:
-            return render_template('home/ball.html')
+    return render_template('home/home.html')
+
+@app.route('/item/<name>')
+def item(name):
+    template = ITEMS.get(name)
+    if template is None:
+        abort(404)
+    return render_template(template)
 
 @app.route('/about')
 def about():
     return render_template('about.html')
-
-@app.route('/monkey')
-def monkey():
-    session["pagenum"]=2
-    return redirect(url_for('home'))
-
-@app.route('/laptop')
-def laptop():
-    session["pagenum"]=3
-    return redirect(url_for('home'))
-
-@app.route('/desktop')
-def desktop():
-    session["pagenum"]=4
-    return redirect(url_for('home'))
-
-@app.route('/photos')
-def photos():
-    session["pagenum"]=5
-    return redirect(url_for('home'))
-
-@app.route('/earbuds')
-def earbuds():
-    session["pagenum"]=6
-    return redirect(url_for('home'))
-
-@app.route('/planner')
-def planner():
-    session["pagenum"]=7
-    return redirect(url_for('home'))
-
-@app.route('/watch')
-def watch():
-    session["pagenum"]=8
-    return redirect(url_for('home'))
-
-@app.route('/lego')
-def lego():
-    session["pagenum"]=9
-    return redirect(url_for('home'))
-
-@app.route('/ball')
-def ball():
-    session["pagenum"]=10
-    return redirect(url_for('home'))
 
 @app.route('/review', methods=['POST','GET'])
 def review():
